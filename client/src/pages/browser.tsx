@@ -40,7 +40,7 @@ interface BrowserPageProps {
 
 export default function BrowserPage({ username, isAdmin }: BrowserPageProps) {
   const [tabs, setTabs] = useState<Tab[]>([
-    { id: "1", url: "https://example.com", title: "Example" },
+    { id: "1", url: "https://www.google.com", title: "Google" },
   ]);
   const [activeTabId, setActiveTabId] = useState("1");
   const [adminPanelOpen, setAdminPanelOpen] = useState(false);
@@ -60,8 +60,8 @@ export default function BrowserPage({ username, isAdmin }: BrowserPageProps) {
   const addTab = () => {
     const newTab: Tab = {
       id: Date.now().toString(),
-      url: "https://example.com",
-      title: "Example",
+      url: "https://www.google.com",
+      title: "Google",
     };
     setTabs([...tabs, newTab]);
     setActiveTabId(newTab.id);
@@ -175,7 +175,7 @@ export default function BrowserPage({ username, isAdmin }: BrowserPageProps) {
             onBack={() => console.log("Back")}
             onForward={() => console.log("Forward")}
             onRefresh={() => console.log("Refresh")}
-            onHome={() => navigateTab("https://example.com")}
+            onHome={() => navigateTab("https://www.google.com")}
           />
           <BrowserView
             url={activeTab.url}
